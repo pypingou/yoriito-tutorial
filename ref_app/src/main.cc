@@ -15,6 +15,7 @@
 // limitations under the License.
 
 
+#include <cstdlib>
 #include <memory>
 
 #include "ref_app.h"
@@ -24,8 +25,8 @@ int main(int, char**) {
   // Initialize Logger
   YORIITO_LOG_INITIALIZE("ref_app");
 
-  // Address to listen on (host:port). Change as needed for your environment.
-  const std::string addr = "127.0.0.1:50055";
+  const char* env_addr = std::getenv("REF_APP_ADDR");
+  const std::string addr = env_addr ? env_addr : "127.0.0.1:50055";
 
   // Instantiate service objects. They are stateless aside from backend handles.
   EmergencyServiceImpl service_toggle;
