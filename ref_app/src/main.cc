@@ -48,6 +48,11 @@ int main(int, char**) {
 
   // Create and start the server.
   std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
+  if (!server) {
+    YORIITO_LOG_ERROR("ref_app", "Failed to start gRPC server on " + addr);
+    YORIITO_LOG_FINALIZE();
+    return 1;
+  }
   YORIITO_LOG_INFO("ref_app", "gRPC listening on " + addr);
 
   // Block until the server is asked to shut down.
