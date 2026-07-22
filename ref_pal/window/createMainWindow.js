@@ -13,6 +13,7 @@ function createMainWindow({ app, BrowserWindow, isDev }) {
       additionalArguments: [`--isDev=${isDev}`],
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: false,
     },
   });
 
