@@ -17,9 +17,9 @@
 
 set -euo pipefail
 
-export VSS_JSON_PATH="/etc/yoriito/viss/vss.json"
-export VSS_TO_UNITY_MAP_JS_PATH="./config/vssToUnityMap.js"
-export OUTPUT_CSV_FILE_PATH="./config/vss_signal_settings.csv"
+export VSS_JSON_PATH="${VSS_JSON_PATH:-/etc/yoriito/viss/vss.json}"
+export VSS_TO_UNITY_MAP_JS_PATH="${VSS_TO_UNITY_MAP_JS_PATH:-./config/vssToUnityMap.js}"
+export OUTPUT_CSV_FILE_PATH="${OUTPUT_CSV_FILE_PATH:-./config/vss_signal_settings.csv}"
 
 python3 tools/generate_vss_signal_settings.py \
   --vss-json "$VSS_JSON_PATH" \
