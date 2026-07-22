@@ -34,4 +34,16 @@ message ToggleResponse {
 service EmergencyService {
   // Set toggle state.
   rpc SetToggleState (ToggleRequest) returns (ToggleResponse);
+  // Set door open/close state. is_on=true closes doors, false opens them.
+  rpc SetDoorState (ToggleRequest) returns (ToggleResponse);
+  // Set window open/close state. is_on=true closes windows, false opens them.
+  rpc SetWindowState (ToggleRequest) returns (ToggleResponse);
+  // Set light on/off state. is_on=true turns on lights, false turns them off.
+  rpc SetLightState (ToggleRequest) returns (ToggleResponse);
+  // Set door lock state. is_on=true locks doors, false unlocks them.
+  rpc SetDoorLockState (ToggleRequest) returns (ToggleResponse);
+  // Set hazard warning state. is_on=true activates hazard signaling.
+  rpc SetHazardState (ToggleRequest) returns (ToggleResponse);
+  // Set brake light state. is_on=true activates brake lights.
+  rpc SetBrakeState (ToggleRequest) returns (ToggleResponse);
 }
