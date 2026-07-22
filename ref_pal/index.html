@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://bestudio.digitalauto.tech; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.tailwindcss.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; img-src 'self' data:;">
   <title>Playground_Unity</title>
   <link rel="shortcut icon" href="TemplateData/favicon.ico">
   <link rel="stylesheet" href="TemplateData/style.css">
@@ -96,7 +97,7 @@
       }
 
       var div = document.createElement('div');
-      div.innerHTML = msg;
+      div.textContent = msg;
       warningBanner.appendChild(div);
 
       // Customize banner style based on type (error or warning)
@@ -285,10 +286,8 @@
       }
     };
   </script>
-  <script>window.nodeRequire = require;</script>
   <script>
-    const { ipcRenderer } = window.nodeRequire('electron');
-    ipcRenderer.on('send-to-unity', (event, cmd) => {
+    window.electronAPI.onSendToUnity((cmd) => {
       if (window.unityInstance && typeof window.unityInstance.SendMessage === 'function') {
         window.unityInstance.SendMessage("CarController", "ControlComponent", cmd);
       } else {

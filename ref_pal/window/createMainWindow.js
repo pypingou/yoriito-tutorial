@@ -11,8 +11,8 @@ function createMainWindow({ app, BrowserWindow, isDev }) {
     webPreferences: {
       preload: path.join(baseDir, 'preload.js'),
       additionalArguments: [`--isDev=${isDev}`],
-      contextIsolation: false,
-      nodeIntegration: true,
+      contextIsolation: true,
+      nodeIntegration: false,
     },
   });
 
