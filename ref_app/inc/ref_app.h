@@ -51,83 +51,40 @@
  */
 class EmergencyServiceImpl final : public emergency::EmergencyService::Service {
 public:
-    /**
-    * @ingroup Set
-    * @fn grpc::Status EmergencyServiceImpl::SetToggleState(grpc::ServerContext*, const
-    * emergency::ToggleRequest*, emergency::ToggleResponse*)
-    * @brief Sets the Toggle state.
-    * @deprecated -
-    * @pre DataBroker is reachable.
-    * @param context Server context.
-    * @param req Request with the target state.
-    * @param _ Response (empty on success).
-    * @retval Status::OK Success.
-    * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
-    */
     grpc::Status SetToggleState(grpc::ServerContext* context,
                             const emergency::ToggleRequest* req,
                             emergency::ToggleResponse* _) override;
 
+    grpc::Status SetDoorState(grpc::ServerContext* context,
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
+
+    grpc::Status SetWindowState(grpc::ServerContext* context,
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
+
+    grpc::Status SetLightState(grpc::ServerContext* context,
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
+
+    grpc::Status SetDoorLockState(grpc::ServerContext* context,
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
+
+    grpc::Status SetHazardState(grpc::ServerContext* context,
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
+
+    grpc::Status SetBrakeState(grpc::ServerContext* context,
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
+
 private:
-    /**
-    * @ingroup Get
-    * @fn bool ShouldContinue(yoriito::Result<void>& result, grpc::Status& status)
-    * @brief Determines whether processing should continue.
-    * @deprecated -
-    * @pre -
-    * @param result Set API result.
-    * @param status Error status result.
-    * @retval Status::OK Success.
-    * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
-    */
     bool ShouldContinue(yoriito::Result<void>& result, grpc::Status& status);
-
-    /**
-    * @ingroup Set
-    * @fn grpc::Status EmergencyServiceImpl::SetLightSignals(bool)
-    * @brief Sets the light signals.
-    * @deprecated -
-    * @pre DataBroker is reachable.
-    * @param state Request with the toggle state.
-    * @retval Status::OK Success.
-    * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
-    */
     grpc::Status SetLightSignals(bool state);
-
-    /**
-    * @ingroup Set
-    * @fn grpc::Status EmergencyServiceImpl::SetHornSignals(bool)
-    * @brief Sets the horn signals.
-    * @deprecated -
-    * @pre DataBroker is reachable.
-    * @param state Request with the toggle state.
-    * @retval Status::OK Success.
-    * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
-    */
     grpc::Status SetHornSignals(bool state);
-
-    /**
-    * @ingroup Set
-    * @fn grpc::Status EmergencyServiceImpl::SetDoorSignals(bool)
-    * @brief Sets the door signals.
-    * @deprecated -
-    * @pre DataBroker is reachable.
-    * @param state Request with the toggle state.
-    * @retval Status::OK Success.
-    * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
-    */
     grpc::Status SetDoorSignals(bool state);
-
-    /**
-    * @ingroup Set
-    * @fn grpc::Status EmergencyServiceImpl::SetDoorLockSignals(bool)
-    * @brief Sets the door lock signals.
-    * @deprecated -
-    * @pre DataBroker is reachable.
-    * @param state Request with the toggle state.
-    * @retval Status::OK Success.
-    * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
-    */
+    grpc::Status SetWindowSignals(bool state);
     grpc::Status SetDoorLockSignals(bool state);
 };
 

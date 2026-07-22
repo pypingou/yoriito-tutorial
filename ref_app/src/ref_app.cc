@@ -60,33 +60,23 @@ Status EmergencyServiceImpl::SetToggleState(ServerContext*, const emergency::Tog
     }
 
     if (state) {
-        // If the toggle state is on, the door will lock after it is closed.
-
-        // Set door signals.
         result = SetDoorSignals(state);
-        if (!result.ok()) {
-            return result;
-        }
+        if (!result.ok()) return result;
 
-        // Set door lock signals.
+        result = SetWindowSignals(state);
+        if (!result.ok()) return result;
+
         result = SetDoorLockSignals(state);
-        if (!result.ok()) {
-            return result;
-        }
+        if (!result.ok()) return result;
     } else {
-        // If the toggle state is off, the door will open after it is unlocked.
-
-        // Set door lock signals.
         result = SetDoorLockSignals(state);
-        if (!result.ok()) {
-            return result;
-        }
+        if (!result.ok()) return result;
 
-        // Set door signals.
         result = SetDoorSignals(state);
-        if (!result.ok()) {
-            return result;
-        }
+        if (!result.ok()) return result;
+
+        result = SetWindowSignals(state);
+        if (!result.ok()) return result;
     }
 
     YORIITO_LOG_INFO("ref_app", "Return status: OK");
@@ -157,35 +147,35 @@ Status EmergencyServiceImpl::SetDoorSignals(bool state) {
 
     Status status = Status::OK;
 
-    // Set the driver's side door open signal.
     auto rc = vehicle::cabin::door::row1::driverside::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the passenger side door open signal.
     rc = vehicle::cabin::door::row1::passengerside::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the driver's side rear seat door open signal.
     rc = vehicle::cabin::door::row2::driverside::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the passenger side rear seat door open signal.
     rc = vehicle::cabin::door::row2::passengerside::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the driver's side window open signal.
-    rc = vehicle::cabin::door::row1::driverside::window::isopen::Set(!state);
+    return Status::OK;
+}
+
+// Write requested state via Yoriito VSS Signals for window. Map backend errors to UNAVAILABLE.
+Status EmergencyServiceImpl::SetWindowSignals(bool state) {
+
+    Status status = Status::OK;
+
+    auto rc = vehicle::cabin::door::row1::driverside::window::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the passenger side window open signal.
     rc = vehicle::cabin::door::row1::passengerside::window::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the driver's side rear seat window open signal.
     rc = vehicle::cabin::door::row2::driverside::window::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
-    // Set the passenger side rear seat window open signal.
     rc = vehicle::cabin::door::row2::passengerside::window::isopen::Set(!state);
     if (false == ShouldContinue(rc, status)) return status;
 
@@ -213,6 +203,66 @@ Status EmergencyServiceImpl::SetDoorLockSignals(bool state) {
     rc = vehicle::cabin::door::row2::passengerside::islocked::Set(state);
     if (false == ShouldContinue(rc, status)) return status;
 
+    return Status::OK;
+}
+
+// ──────────────────────────────────────
+// Per-component RPC handlers
+// ──────────────────────────────────────
+
+Status EmergencyServiceImpl::SetDoorState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
+    bool state = req->is_on();
+    YORIITO_LOG_INFO("ref_app", "Door state: " + std::string(state ? "CLOSE" : "OPEN"));
+    return SetDoorSignals(state);
+}
+
+Status EmergencyServiceImpl::SetWindowState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
+    bool state = req->is_on();
+    YORIITO_LOG_INFO("ref_app", "Window state: " + std::string(state ? "CLOSE" : "OPEN"));
+    return SetWindowSignals(state);
+}
+
+Status EmergencyServiceImpl::SetLightState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
+    bool state = req->is_on();
+    YORIITO_LOG_INFO("ref_app", "Light state: " + std::string(state ? "ON" : "OFF"));
+
+    Status status = Status::OK;
+
+    auto rc = vehicle::body::lights::beam::high::ison::Set(state);
+    if (false == ShouldContinue(rc, status)) return status;
+
+    rc = vehicle::body::lights::beam::low::ison::Set(state);
+    if (false == ShouldContinue(rc, status)) return status;
+
+    rc = vehicle::body::lights::licenseplate::ison::Set(state);
+    if (false == ShouldContinue(rc, status)) return status;
+
+    return Status::OK;
+}
+
+Status EmergencyServiceImpl::SetDoorLockState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
+    bool state = req->is_on();
+    YORIITO_LOG_INFO("ref_app", "Door lock state: " + std::string(state ? "LOCK" : "UNLOCK"));
+    return SetDoorLockSignals(state);
+}
+
+Status EmergencyServiceImpl::SetHazardState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
+    bool state = req->is_on();
+    YORIITO_LOG_INFO("ref_app", "Hazard state: " + std::string(state ? "ON" : "OFF"));
+
+    Status status = Status::OK;
+    auto rc = vehicle::body::lights::hazard::issignaling::Set(state);
+    if (false == ShouldContinue(rc, status)) return status;
+    return Status::OK;
+}
+
+Status EmergencyServiceImpl::SetBrakeState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
+    bool state = req->is_on();
+    YORIITO_LOG_INFO("ref_app", "Brake state: " + std::string(state ? "ACTIVE" : "INACTIVE"));
+
+    Status status = Status::OK;
+    auto rc = vehicle::body::lights::brake::isactive::Set(state ? "ACTIVE" : "INACTIVE");
+    if (false == ShouldContinue(rc, status)) return status;
     return Status::OK;
 }
 
