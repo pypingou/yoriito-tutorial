@@ -59,13 +59,84 @@ class EmergencyRpc {
   // Toggle control
   // --------------------------------------------------------------------------
 
-  /// Set the toggle state. Throws on RPC failure.
   static Future<void> setToggleState(
     bool is_on, {
     Duration timeout = const Duration(seconds: 30),
   }) {
     return _withClient((stub) async {
       await stub.setToggleState(
+        ToggleRequest()..isOn = is_on,
+        options: CallOptions(timeout: timeout),
+      );
+    });
+  }
+
+  static Future<void> setDoorState(
+    bool is_on, {
+    Duration timeout = const Duration(seconds: 30),
+  }) {
+    return _withClient((stub) async {
+      await stub.setDoorState(
+        ToggleRequest()..isOn = is_on,
+        options: CallOptions(timeout: timeout),
+      );
+    });
+  }
+
+  static Future<void> setWindowState(
+    bool is_on, {
+    Duration timeout = const Duration(seconds: 30),
+  }) {
+    return _withClient((stub) async {
+      await stub.setWindowState(
+        ToggleRequest()..isOn = is_on,
+        options: CallOptions(timeout: timeout),
+      );
+    });
+  }
+
+  static Future<void> setLightState(
+    bool is_on, {
+    Duration timeout = const Duration(seconds: 30),
+  }) {
+    return _withClient((stub) async {
+      await stub.setLightState(
+        ToggleRequest()..isOn = is_on,
+        options: CallOptions(timeout: timeout),
+      );
+    });
+  }
+
+  static Future<void> setDoorLockState(
+    bool is_on, {
+    Duration timeout = const Duration(seconds: 30),
+  }) {
+    return _withClient((stub) async {
+      await stub.setDoorLockState(
+        ToggleRequest()..isOn = is_on,
+        options: CallOptions(timeout: timeout),
+      );
+    });
+  }
+
+  static Future<void> setHazardState(
+    bool is_on, {
+    Duration timeout = const Duration(seconds: 30),
+  }) {
+    return _withClient((stub) async {
+      await stub.setHazardState(
+        ToggleRequest()..isOn = is_on,
+        options: CallOptions(timeout: timeout),
+      );
+    });
+  }
+
+  static Future<void> setBrakeState(
+    bool is_on, {
+    Duration timeout = const Duration(seconds: 5),
+  }) {
+    return _withClient((stub) async {
+      await stub.setBrakeState(
         ToggleRequest()..isOn = is_on,
         options: CallOptions(timeout: timeout),
       );

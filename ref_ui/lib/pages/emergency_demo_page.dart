@@ -27,10 +27,15 @@ class EmergencyDemoPage extends StatefulWidget {
 }
 
 class _EmergencyDemoPageState extends State<EmergencyDemoPage> {
-  // Toggle state
   bool _isOn = false;
-  // Toggle availability
   bool _isAvailable = false;
+
+  bool _doorsClosed = true;
+  bool _windowsClosed = true;
+  bool _lightsOn = false;
+  bool _doorsLocked = false;
+  bool _hazardOn = false;
+  bool _brakeActive = false;
 
   // UI image
   final ImageProvider _toggleOn = const AssetImage('assets/emergency_png/toggle_on.png');
@@ -84,8 +89,16 @@ class _EmergencyDemoPageState extends State<EmergencyDemoPage> {
   Future<void> _handleToggle() async {
     try {
       if (_isAvailable) {
-        await EmergencyRpc.setToggleState(!_isOn);
-        setState(() => _isOn = !_isOn);
+        final newState = !_isOn;
+        await EmergencyRpc.setToggleState(newState);
+        setState(() {
+          _isOn = newState;
+          _doorsClosed = newState;
+          _windowsClosed = newState;
+          _lightsOn = newState;
+          _doorsLocked = newState;
+          _hazardOn = newState;
+        });
       }
     } catch (e) {
       if (!mounted) return;
@@ -95,17 +108,86 @@ class _EmergencyDemoPageState extends State<EmergencyDemoPage> {
     }
   }
 
-  // --- UI ---
+  Future<void> _handleComponent(
+    Future<void> Function(bool) rpcCall,
+    bool currentState,
+    void Function(bool) updateState,
+    String label,
+  ) async {
+    try {
+      await rpcCall(!currentState);
+      setState(() => updateState(!currentState));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$label failed: $e')),
+      );
+    }
+  }
+
+  Widget _controlButton(String label, bool isActive, VoidCallback onPressed) {
+    return SizedBox(
+      width: 170,
+      height: 44,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: isActive ? Colors.orange : Colors.blueGrey,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        child: Text(label, style: const TextStyle(fontSize: 13)),
+      ),
+    );
+  }
+
+  Widget _brakeButton() {
+    return SizedBox(
+      width: 170,
+      height: 44,
+      child: GestureDetector(
+        onTapDown: (_) async {
+          setState(() => _brakeActive = true);
+          try {
+            await EmergencyRpc.setBrakeState(true);
+          } catch (e) {
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Brake failed: $e')),
+            );
+          }
+        },
+        onTapUp: (_) => _releaseBrake(),
+        onTapCancel: () => _releaseBrake(),
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: _brakeActive ? Colors.red : Colors.blueGrey,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            'Brake',
+            style: const TextStyle(fontSize: 13, color: Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _releaseBrake() async {
+    setState(() => _brakeActive = false);
+    try {
+      await EmergencyRpc.setBrakeState(false);
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // No AppBar
       body: Stack(
         children: [
-          // Draw a UI image. (ON/OFF)
-          Image(image: _isOn && _isAvailable ? _toggleOn : _toggleOff), 
+          Image(image: _isOn && _isAvailable ? _toggleOn : _toggleOff),
 
-          // Draw the toggle state.
           Positioned(
             left: 0,
             right: 0,
@@ -118,13 +200,83 @@ class _EmergencyDemoPageState extends State<EmergencyDemoPage> {
             ),
           ),
 
-          // Detecting taps on the toggle area.
           Positioned.fill(
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTapDown: (details){
                 if(_toggleRect.contains(details.localPosition)) _handleToggle();
               },
+            ),
+          ),
+
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 40,
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                alignment: WrapAlignment.center,
+                children: [
+                  _controlButton(
+                    _doorsClosed ? 'Open Doors' : 'Close Doors',
+                    !_doorsClosed,
+                    () => _handleComponent(
+                      EmergencyRpc.setDoorState,
+                      _doorsClosed,
+                      (v) => _doorsClosed = v,
+                      'Doors',
+                    ),
+                  ),
+                  _controlButton(
+                    _windowsClosed ? 'Open Windows' : 'Close Windows',
+                    !_windowsClosed,
+                    () => _handleComponent(
+                      EmergencyRpc.setWindowState,
+                      _windowsClosed,
+                      (v) => _windowsClosed = v,
+                      'Windows',
+                    ),
+                  ),
+                  _controlButton(
+                    _lightsOn ? 'Lights Off' : 'Lights On',
+                    _lightsOn,
+                    () => _handleComponent(
+                      EmergencyRpc.setLightState,
+                      _lightsOn,
+                      (v) => _lightsOn = v,
+                      'Lights',
+                    ),
+                  ),
+                  _controlButton(
+                    _doorsLocked ? 'Unlock Doors' : 'Lock Doors',
+                    _doorsLocked,
+                    () => _handleComponent(
+                      EmergencyRpc.setDoorLockState,
+                      _doorsLocked,
+                      (v) => _doorsLocked = v,
+                      'Door locks',
+                    ),
+                  ),
+                  _controlButton(
+                    _hazardOn ? 'Warnings Off' : 'Warnings On',
+                    _hazardOn,
+                    () => _handleComponent(
+                      EmergencyRpc.setHazardState,
+                      _hazardOn,
+                      (v) => _hazardOn = v,
+                      'Warnings',
+                    ),
+                  ),
+                  _brakeButton(),
+                ],
+              ),
             ),
           ),
         ],
