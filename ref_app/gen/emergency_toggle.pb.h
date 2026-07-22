@@ -45,24 +45,24 @@ struct TableStruct_emergency_5ftoggle_2eproto {
   static const uint32_t offsets[];
 };
 extern const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_emergency_5ftoggle_2eproto;
-namespace emrgency {
+namespace emergency {
 class ToggleRequest;
 struct ToggleRequestDefaultTypeInternal;
 extern ToggleRequestDefaultTypeInternal _ToggleRequest_default_instance_;
 class ToggleResponse;
 struct ToggleResponseDefaultTypeInternal;
 extern ToggleResponseDefaultTypeInternal _ToggleResponse_default_instance_;
-}  // namespace emrgency
+}  // namespace emergency
 PROTOBUF_NAMESPACE_OPEN
-template<> ::emrgency::ToggleRequest* Arena::CreateMaybeMessage<::emrgency::ToggleRequest>(Arena*);
-template<> ::emrgency::ToggleResponse* Arena::CreateMaybeMessage<::emrgency::ToggleResponse>(Arena*);
+template<> ::emergency::ToggleRequest* Arena::CreateMaybeMessage<::emergency::ToggleRequest>(Arena*);
+template<> ::emergency::ToggleResponse* Arena::CreateMaybeMessage<::emergency::ToggleResponse>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
-namespace emrgency {
+namespace emergency {
 
 // ===================================================================
 
 class ToggleRequest final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emrgency.ToggleRequest) */ {
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emergency.ToggleRequest) */ {
  public:
   inline ToggleRequest() : ToggleRequest(nullptr) {}
   ~ToggleRequest() override;
@@ -165,7 +165,7 @@ class ToggleRequest final :
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "emrgency.ToggleRequest";
+    return "emergency.ToggleRequest";
   }
   protected:
   explicit ToggleRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
@@ -193,7 +193,7 @@ class ToggleRequest final :
   void _internal_set_is_on(bool value);
   public:
 
-  // @@protoc_insertion_point(class_scope:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(class_scope:emergency.ToggleRequest)
  private:
   class _Internal;
 
@@ -210,7 +210,7 @@ class ToggleRequest final :
 // -------------------------------------------------------------------
 
 class ToggleResponse final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emrgency.ToggleResponse) */ {
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emergency.ToggleResponse) */ {
  public:
   inline ToggleResponse() : ToggleResponse(nullptr) {}
   ~ToggleResponse() override;
@@ -313,7 +313,7 @@ class ToggleResponse final :
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "emrgency.ToggleResponse";
+    return "emergency.ToggleResponse";
   }
   protected:
   explicit ToggleResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
@@ -350,7 +350,7 @@ class ToggleResponse final :
       ::PROTOBUF_NAMESPACE_ID::Empty* empty);
   ::PROTOBUF_NAMESPACE_ID::Empty* unsafe_arena_release_empty();
 
-  // @@protoc_insertion_point(class_scope:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(class_scope:emergency.ToggleResponse)
  private:
   class _Internal;
 
@@ -383,7 +383,7 @@ inline bool ToggleRequest::_internal_is_on() const {
   return _impl_.is_on_;
 }
 inline bool ToggleRequest::is_on() const {
-  // @@protoc_insertion_point(field_get:emrgency.ToggleRequest.is_on)
+  // @@protoc_insertion_point(field_get:emergency.ToggleRequest.is_on)
   return _internal_is_on();
 }
 inline void ToggleRequest::_internal_set_is_on(bool value) {
@@ -392,7 +392,7 @@ inline void ToggleRequest::_internal_set_is_on(bool value) {
 }
 inline void ToggleRequest::set_is_on(bool value) {
   _internal_set_is_on(value);
-  // @@protoc_insertion_point(field_set:emrgency.ToggleRequest.is_on)
+  // @@protoc_insertion_point(field_set:emergency.ToggleRequest.is_on)
 }
 
 // -------------------------------------------------------------------
@@ -412,7 +412,7 @@ inline const ::PROTOBUF_NAMESPACE_ID::Empty& ToggleResponse::_internal_empty() c
       ::PROTOBUF_NAMESPACE_ID::_Empty_default_instance_);
 }
 inline const ::PROTOBUF_NAMESPACE_ID::Empty& ToggleResponse::empty() const {
-  // @@protoc_insertion_point(field_get:emrgency.ToggleResponse.empty)
+  // @@protoc_insertion_point(field_get:emergency.ToggleResponse.empty)
   return _internal_empty();
 }
 inline void ToggleResponse::unsafe_arena_set_allocated_empty(
@@ -426,7 +426,7 @@ inline void ToggleResponse::unsafe_arena_set_allocated_empty(
   } else {
     
   }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:emrgency.ToggleResponse.empty)
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:emergency.ToggleResponse.empty)
 }
 inline ::PROTOBUF_NAMESPACE_ID::Empty* ToggleResponse::release_empty() {
   
@@ -444,7 +444,7 @@ inline ::PROTOBUF_NAMESPACE_ID::Empty* ToggleResponse::release_empty() {
   return temp;
 }
 inline ::PROTOBUF_NAMESPACE_ID::Empty* ToggleResponse::unsafe_arena_release_empty() {
-  // @@protoc_insertion_point(field_release:emrgency.ToggleResponse.empty)
+  // @@protoc_insertion_point(field_release:emergency.ToggleResponse.empty)
   
   ::PROTOBUF_NAMESPACE_ID::Empty* temp = _impl_.empty_;
   _impl_.empty_ = nullptr;
@@ -460,7 +460,7 @@ inline ::PROTOBUF_NAMESPACE_ID::Empty* ToggleResponse::_internal_mutable_empty()
 }
 inline ::PROTOBUF_NAMESPACE_ID::Empty* ToggleResponse::mutable_empty() {
   ::PROTOBUF_NAMESPACE_ID::Empty* _msg = _internal_mutable_empty();
-  // @@protoc_insertion_point(field_mutable:emrgency.ToggleResponse.empty)
+  // @@protoc_insertion_point(field_mutable:emergency.ToggleResponse.empty)
   return _msg;
 }
 inline void ToggleResponse::set_allocated_empty(::PROTOBUF_NAMESPACE_ID::Empty* empty) {
@@ -481,7 +481,7 @@ inline void ToggleResponse::set_allocated_empty(::PROTOBUF_NAMESPACE_ID::Empty* 
     
   }
   _impl_.empty_ = empty;
-  // @@protoc_insertion_point(field_set_allocated:emrgency.ToggleResponse.empty)
+  // @@protoc_insertion_point(field_set_allocated:emergency.ToggleResponse.empty)
 }
 
 #ifdef __GNUC__
@@ -492,7 +492,7 @@ inline void ToggleResponse::set_allocated_empty(::PROTOBUF_NAMESPACE_ID::Empty* 
 
 // @@protoc_insertion_point(namespace_scope)
 
-}  // namespace emrgency
+}  // namespace emergency
 
 // @@protoc_insertion_point(global_scope)
 

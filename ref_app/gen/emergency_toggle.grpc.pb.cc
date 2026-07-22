@@ -19,10 +19,10 @@
 #include <grpcpp/server_context.h>
 #include <grpcpp/impl/service_type.h>
 #include <grpcpp/support/sync_stream.h>
-namespace emrgency {
+namespace emergency {
 
 static const char* EmergencyService_method_names[] = {
-  "/emrgency.EmergencyService/SetToggleState",
+  "/emergency.EmergencyService/SetToggleState",
 };
 
 std::unique_ptr< EmergencyService::Stub> EmergencyService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
@@ -35,23 +35,23 @@ EmergencyService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& c
   : channel_(channel), rpcmethod_SetToggleState_(EmergencyService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
-::grpc::Status EmergencyService::Stub::SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::emrgency::ToggleResponse* response) {
-  return ::grpc::internal::BlockingUnaryCall< ::emrgency::ToggleRequest, ::emrgency::ToggleResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SetToggleState_, context, request, response);
+::grpc::Status EmergencyService::Stub::SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::emergency::ToggleResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::emergency::ToggleRequest, ::emergency::ToggleResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SetToggleState_, context, request, response);
 }
 
-void EmergencyService::Stub::async::SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response, std::function<void(::grpc::Status)> f) {
-  ::grpc::internal::CallbackUnaryCall< ::emrgency::ToggleRequest, ::emrgency::ToggleResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetToggleState_, context, request, response, std::move(f));
+void EmergencyService::Stub::async::SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::emergency::ToggleRequest, ::emergency::ToggleResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetToggleState_, context, request, response, std::move(f));
 }
 
-void EmergencyService::Stub::async::SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+void EmergencyService::Stub::async::SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response, ::grpc::ClientUnaryReactor* reactor) {
   ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetToggleState_, context, request, response, reactor);
 }
 
-::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>* EmergencyService::Stub::PrepareAsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
-  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::emrgency::ToggleResponse, ::emrgency::ToggleRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SetToggleState_, context, request);
+::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>* EmergencyService::Stub::PrepareAsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::emergency::ToggleResponse, ::emergency::ToggleRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SetToggleState_, context, request);
 }
 
-::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>* EmergencyService::Stub::AsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
+::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>* EmergencyService::Stub::AsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
   auto* result =
     this->PrepareAsyncSetToggleStateRaw(context, request, cq);
   result->StartCall();
@@ -62,11 +62,11 @@ EmergencyService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       EmergencyService_method_names[0],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
-      new ::grpc::internal::RpcMethodHandler< EmergencyService::Service, ::emrgency::ToggleRequest, ::emrgency::ToggleResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+      new ::grpc::internal::RpcMethodHandler< EmergencyService::Service, ::emergency::ToggleRequest, ::emergency::ToggleResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](EmergencyService::Service* service,
              ::grpc::ServerContext* ctx,
-             const ::emrgency::ToggleRequest* req,
-             ::emrgency::ToggleResponse* resp) {
+             const ::emergency::ToggleRequest* req,
+             ::emergency::ToggleResponse* resp) {
                return service->SetToggleState(ctx, req, resp);
              }, this)));
 }
@@ -74,7 +74,7 @@ EmergencyService::Service::Service() {
 EmergencyService::Service::~Service() {
 }
 
-::grpc::Status EmergencyService::Service::SetToggleState(::grpc::ServerContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response) {
+::grpc::Status EmergencyService::Service::SetToggleState(::grpc::ServerContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response) {
   (void) context;
   (void) request;
   (void) response;
@@ -82,5 +82,5 @@ EmergencyService::Service::~Service() {
 }
 
 
-}  // namespace emrgency
+}  // namespace emergency
 

@@ -25,53 +25,53 @@
 #include <grpcpp/support/stub_options.h>
 #include <grpcpp/support/sync_stream.h>
 
-namespace emrgency {
+namespace emergency {
 
 class EmergencyService final {
  public:
   static constexpr char const* service_full_name() {
-    return "emrgency.EmergencyService";
+    return "emergency.EmergencyService";
   }
   class StubInterface {
    public:
     virtual ~StubInterface() {}
     // Set toggle state.
-    virtual ::grpc::Status SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::emrgency::ToggleResponse* response) = 0;
-    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emrgency::ToggleResponse>> AsyncSetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emrgency::ToggleResponse>>(AsyncSetToggleStateRaw(context, request, cq));
+    virtual ::grpc::Status SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::emergency::ToggleResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emergency::ToggleResponse>> AsyncSetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emergency::ToggleResponse>>(AsyncSetToggleStateRaw(context, request, cq));
     }
-    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emrgency::ToggleResponse>> PrepareAsyncSetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emrgency::ToggleResponse>>(PrepareAsyncSetToggleStateRaw(context, request, cq));
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emergency::ToggleResponse>> PrepareAsyncSetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::emergency::ToggleResponse>>(PrepareAsyncSetToggleStateRaw(context, request, cq));
     }
     class async_interface {
      public:
       virtual ~async_interface() {}
       // Set toggle state.
-      virtual void SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response, std::function<void(::grpc::Status)>) = 0;
-      virtual void SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
     virtual class async_interface* async() { return nullptr; }
     class async_interface* experimental_async() { return async(); }
    private:
-    virtual ::grpc::ClientAsyncResponseReaderInterface< ::emrgency::ToggleResponse>* AsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) = 0;
-    virtual ::grpc::ClientAsyncResponseReaderInterface< ::emrgency::ToggleResponse>* PrepareAsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::emergency::ToggleResponse>* AsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::emergency::ToggleResponse>* PrepareAsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) = 0;
   };
   class Stub final : public StubInterface {
    public:
     Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    ::grpc::Status SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::emrgency::ToggleResponse* response) override;
-    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>> AsyncSetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>>(AsyncSetToggleStateRaw(context, request, cq));
+    ::grpc::Status SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::emergency::ToggleResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>> AsyncSetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>>(AsyncSetToggleStateRaw(context, request, cq));
     }
-    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>> PrepareAsyncSetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>>(PrepareAsyncSetToggleStateRaw(context, request, cq));
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>> PrepareAsyncSetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>>(PrepareAsyncSetToggleStateRaw(context, request, cq));
     }
     class async final :
       public StubInterface::async_interface {
      public:
-      void SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response, std::function<void(::grpc::Status)>) override;
-      void SetToggleState(::grpc::ClientContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response, std::function<void(::grpc::Status)>) override;
+      void SetToggleState(::grpc::ClientContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
      private:
       friend class Stub;
       explicit async(Stub* stub): stub_(stub) { }
@@ -83,8 +83,8 @@ class EmergencyService final {
    private:
     std::shared_ptr< ::grpc::ChannelInterface> channel_;
     class async async_stub_{this};
-    ::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>* AsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) override;
-    ::grpc::ClientAsyncResponseReader< ::emrgency::ToggleResponse>* PrepareAsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emrgency::ToggleRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>* AsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::emergency::ToggleResponse>* PrepareAsyncSetToggleStateRaw(::grpc::ClientContext* context, const ::emergency::ToggleRequest& request, ::grpc::CompletionQueue* cq) override;
     const ::grpc::internal::RpcMethod rpcmethod_SetToggleState_;
   };
   static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
@@ -94,7 +94,7 @@ class EmergencyService final {
     Service();
     virtual ~Service();
     // Set toggle state.
-    virtual ::grpc::Status SetToggleState(::grpc::ServerContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response);
+    virtual ::grpc::Status SetToggleState(::grpc::ServerContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response);
   };
   template <class BaseClass>
   class WithAsyncMethod_SetToggleState : public BaseClass {
@@ -108,11 +108,11 @@ class EmergencyService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/) override {
+    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    void RequestSetToggleState(::grpc::ServerContext* context, ::emrgency::ToggleRequest* request, ::grpc::ServerAsyncResponseWriter< ::emrgency::ToggleResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+    void RequestSetToggleState(::grpc::ServerContext* context, ::emergency::ToggleRequest* request, ::grpc::ServerAsyncResponseWriter< ::emergency::ToggleResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
@@ -124,25 +124,25 @@ class EmergencyService final {
    public:
     WithCallbackMethod_SetToggleState() {
       ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackUnaryHandler< ::emrgency::ToggleRequest, ::emrgency::ToggleResponse>(
+          new ::grpc::internal::CallbackUnaryHandler< ::emergency::ToggleRequest, ::emergency::ToggleResponse>(
             [this](
-                   ::grpc::CallbackServerContext* context, const ::emrgency::ToggleRequest* request, ::emrgency::ToggleResponse* response) { return this->SetToggleState(context, request, response); }));}
+                   ::grpc::CallbackServerContext* context, const ::emergency::ToggleRequest* request, ::emergency::ToggleResponse* response) { return this->SetToggleState(context, request, response); }));}
     void SetMessageAllocatorFor_SetToggleState(
-        ::grpc::MessageAllocator< ::emrgency::ToggleRequest, ::emrgency::ToggleResponse>* allocator) {
+        ::grpc::MessageAllocator< ::emergency::ToggleRequest, ::emergency::ToggleResponse>* allocator) {
       ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(0);
-      static_cast<::grpc::internal::CallbackUnaryHandler< ::emrgency::ToggleRequest, ::emrgency::ToggleResponse>*>(handler)
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::emergency::ToggleRequest, ::emergency::ToggleResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
     ~WithCallbackMethod_SetToggleState() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/) override {
+    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     virtual ::grpc::ServerUnaryReactor* SetToggleState(
-      ::grpc::CallbackServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/)  { return nullptr; }
+      ::grpc::CallbackServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/)  { return nullptr; }
   };
   typedef WithCallbackMethod_SetToggleState<Service > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
@@ -158,7 +158,7 @@ class EmergencyService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/) override {
+    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -175,7 +175,7 @@ class EmergencyService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/) override {
+    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -198,7 +198,7 @@ class EmergencyService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/) override {
+    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -213,10 +213,10 @@ class EmergencyService final {
     WithStreamedUnaryMethod_SetToggleState() {
       ::grpc::Service::MarkMethodStreamed(0,
         new ::grpc::internal::StreamedUnaryHandler<
-          ::emrgency::ToggleRequest, ::emrgency::ToggleResponse>(
+          ::emergency::ToggleRequest, ::emergency::ToggleResponse>(
             [this](::grpc::ServerContext* context,
                    ::grpc::ServerUnaryStreamer<
-                     ::emrgency::ToggleRequest, ::emrgency::ToggleResponse>* streamer) {
+                     ::emergency::ToggleRequest, ::emergency::ToggleResponse>* streamer) {
                        return this->StreamedSetToggleState(context,
                          streamer);
                   }));
@@ -225,19 +225,19 @@ class EmergencyService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable regular version of this method
-    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emrgency::ToggleRequest* /*request*/, ::emrgency::ToggleResponse* /*response*/) override {
+    ::grpc::Status SetToggleState(::grpc::ServerContext* /*context*/, const ::emergency::ToggleRequest* /*request*/, ::emergency::ToggleResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     // replace default version of method with streamed unary
-    virtual ::grpc::Status StreamedSetToggleState(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::emrgency::ToggleRequest,::emrgency::ToggleResponse>* server_unary_streamer) = 0;
+    virtual ::grpc::Status StreamedSetToggleState(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::emergency::ToggleRequest,::emergency::ToggleResponse>* server_unary_streamer) = 0;
   };
   typedef WithStreamedUnaryMethod_SetToggleState<Service > StreamedUnaryService;
   typedef Service SplitStreamedService;
   typedef WithStreamedUnaryMethod_SetToggleState<Service > StreamedService;
 };
 
-}  // namespace emrgency
+}  // namespace emergency
 
 
 #endif  // GRPC_emergency_5ftoggle_2eproto__INCLUDED

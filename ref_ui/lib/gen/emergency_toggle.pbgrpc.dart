@@ -19,10 +19,10 @@ import 'emergency_toggle.pb.dart' as $1;
 
 export 'emergency_toggle.pb.dart';
 
-@$pb.GrpcServiceName('emrgency.EmergencyService')
+@$pb.GrpcServiceName('emergency.EmergencyService')
 class EmergencyServiceClient extends $grpc.Client {
   static final _$setToggleState = $grpc.ClientMethod<$1.ToggleRequest, $1.ToggleResponse>(
-      '/emrgency.EmergencyService/SetToggleState',
+      '/emergency.EmergencyService/SetToggleState',
       ($1.ToggleRequest value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $1.ToggleResponse.fromBuffer(value));
 
@@ -33,9 +33,9 @@ class EmergencyServiceClient extends $grpc.Client {
   }
 }
 
-@$pb.GrpcServiceName('emrgency.EmergencyService')
+@$pb.GrpcServiceName('emergency.EmergencyService')
 abstract class EmergencyServiceBase extends $grpc.Service {
-  $core.String get $name => 'emrgency.EmergencyService';
+  $core.String get $name => 'emergency.EmergencyService';
 
   EmergencyServiceBase() {
     $addMethod($grpc.ServiceMethod<$1.ToggleRequest, $1.ToggleResponse>(

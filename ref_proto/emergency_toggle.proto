@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package emrgency;
+package emergency;
 option cc_generic_services = false;
 
 import "google/protobuf/empty.proto";

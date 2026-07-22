@@ -20,7 +20,7 @@ PROTOBUF_PRAGMA_INIT_SEG
 namespace _pb = ::PROTOBUF_NAMESPACE_ID;
 namespace _pbi = _pb::internal;
 
-namespace emrgency {
+namespace emergency {
 PROTOBUF_CONSTEXPR PollOptions::PollOptions(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.interval_ms_)*/0u
@@ -48,46 +48,46 @@ struct ToggleAvailabilityDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ToggleAvailabilityDefaultTypeInternal _ToggleAvailability_default_instance_;
-}  // namespace emrgency
+}  // namespace emergency
 static ::_pb::Metadata file_level_metadata_emergency_5favailability_2eproto[2];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_emergency_5favailability_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_emergency_5favailability_2eproto = nullptr;
 
 const uint32_t TableStruct_emergency_5favailability_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::emrgency::PollOptions, _internal_metadata_),
+  PROTOBUF_FIELD_OFFSET(::emergency::PollOptions, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::emrgency::PollOptions, _impl_.interval_ms_),
+  PROTOBUF_FIELD_OFFSET(::emergency::PollOptions, _impl_.interval_ms_),
   ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleAvailability, _internal_metadata_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleAvailability, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleAvailability, _impl_.is_available_),
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleAvailability, _impl_.message_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleAvailability, _impl_.is_available_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleAvailability, _impl_.message_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, -1, -1, sizeof(::emrgency::PollOptions)},
-  { 7, -1, -1, sizeof(::emrgency::ToggleAvailability)},
+  { 0, -1, -1, sizeof(::emergency::PollOptions)},
+  { 7, -1, -1, sizeof(::emergency::ToggleAvailability)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
-  &::emrgency::_PollOptions_default_instance_._instance,
-  &::emrgency::_ToggleAvailability_default_instance_._instance,
+  &::emergency::_PollOptions_default_instance_._instance,
+  &::emergency::_ToggleAvailability_default_instance_._instance,
 };
 
 const char descriptor_table_protodef_emergency_5favailability_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
-  "\n\034emergency_availability.proto\022\010emrgency"
+  "\n\034emergency_availability.proto\022\010emergency"
   "\032\033google/protobuf/empty.proto\"\"\n\013PollOpt"
   "ions\022\023\n\013interval_ms\030\001 \001(\r\";\n\022ToggleAvail"
   "ability\022\024\n\014is_available\030\001 \001(\010\022\017\n\007message"
   "\030\002 \001(\t2e\n\022EmergencyTelemetry\022O\n\026PollTogg"
-  "leAvailability\022\025.emrgency.PollOptions\032\034."
-  "emrgency.ToggleAvailability0\001b\006proto3"
+  "leAvailability\022\025.emergency.PollOptions\032\034."
+  "emergency.ToggleAvailability0\001b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_emergency_5favailability_2eproto_deps[1] = {
   &::descriptor_table_google_2fprotobuf_2fempty_2eproto,
@@ -107,7 +107,7 @@ PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_emergenc
 
 // Force running AddDescriptors() at dynamic initialization time.
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_emergency_5favailability_2eproto(&descriptor_table_emergency_5favailability_2eproto);
-namespace emrgency {
+namespace emergency {
 
 // ===================================================================
 
@@ -119,7 +119,7 @@ PollOptions::PollOptions(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
   SharedCtor(arena, is_message_owned);
-  // @@protoc_insertion_point(arena_constructor:emrgency.PollOptions)
+  // @@protoc_insertion_point(arena_constructor:emergency.PollOptions)
 }
 PollOptions::PollOptions(const PollOptions& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
@@ -130,7 +130,7 @@ PollOptions::PollOptions(const PollOptions& from)
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _this->_impl_.interval_ms_ = from._impl_.interval_ms_;
-  // @@protoc_insertion_point(copy_constructor:emrgency.PollOptions)
+  // @@protoc_insertion_point(copy_constructor:emergency.PollOptions)
 }
 
 inline void PollOptions::SharedCtor(
@@ -144,7 +144,7 @@ inline void PollOptions::SharedCtor(
 }
 
 PollOptions::~PollOptions() {
-  // @@protoc_insertion_point(destructor:emrgency.PollOptions)
+  // @@protoc_insertion_point(destructor:emergency.PollOptions)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -161,7 +161,7 @@ void PollOptions::SetCachedSize(int size) const {
 }
 
 void PollOptions::Clear() {
-// @@protoc_insertion_point(message_clear_start:emrgency.PollOptions)
+// @@protoc_insertion_point(message_clear_start:emergency.PollOptions)
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
@@ -209,7 +209,7 @@ failure:
 
 uint8_t* PollOptions::_InternalSerialize(
     uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:emrgency.PollOptions)
+  // @@protoc_insertion_point(serialize_to_array_start:emergency.PollOptions)
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
@@ -223,12 +223,12 @@ uint8_t* PollOptions::_InternalSerialize(
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:emrgency.PollOptions)
+  // @@protoc_insertion_point(serialize_to_array_end:emergency.PollOptions)
   return target;
 }
 
 size_t PollOptions::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:emrgency.PollOptions)
+// @@protoc_insertion_point(message_byte_size_start:emergency.PollOptions)
   size_t total_size = 0;
 
   uint32_t cached_has_bits = 0;
@@ -253,7 +253,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*PollOptions::GetClassData() co
 void PollOptions::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
   auto* const _this = static_cast<PollOptions*>(&to_msg);
   auto& from = static_cast<const PollOptions&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:emrgency.PollOptions)
+  // @@protoc_insertion_point(class_specific_merge_from_start:emergency.PollOptions)
   GOOGLE_DCHECK_NE(&from, _this);
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
@@ -265,7 +265,7 @@ void PollOptions::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PR
 }
 
 void PollOptions::CopyFrom(const PollOptions& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:emrgency.PollOptions)
+// @@protoc_insertion_point(class_specific_copy_from_start:emergency.PollOptions)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
@@ -297,7 +297,7 @@ ToggleAvailability::ToggleAvailability(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
   SharedCtor(arena, is_message_owned);
-  // @@protoc_insertion_point(arena_constructor:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(arena_constructor:emergency.ToggleAvailability)
 }
 ToggleAvailability::ToggleAvailability(const ToggleAvailability& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
@@ -317,7 +317,7 @@ ToggleAvailability::ToggleAvailability(const ToggleAvailability& from)
       _this->GetArenaForAllocation());
   }
   _this->_impl_.is_available_ = from._impl_.is_available_;
-  // @@protoc_insertion_point(copy_constructor:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(copy_constructor:emergency.ToggleAvailability)
 }
 
 inline void ToggleAvailability::SharedCtor(
@@ -336,7 +336,7 @@ inline void ToggleAvailability::SharedCtor(
 }
 
 ToggleAvailability::~ToggleAvailability() {
-  // @@protoc_insertion_point(destructor:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(destructor:emergency.ToggleAvailability)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -354,7 +354,7 @@ void ToggleAvailability::SetCachedSize(int size) const {
 }
 
 void ToggleAvailability::Clear() {
-// @@protoc_insertion_point(message_clear_start:emrgency.ToggleAvailability)
+// @@protoc_insertion_point(message_clear_start:emergency.ToggleAvailability)
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
@@ -384,7 +384,7 @@ const char* ToggleAvailability::_InternalParse(const char* ptr, ::_pbi::ParseCon
           auto str = _internal_mutable_message();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "emrgency.ToggleAvailability.message"));
+          CHK_(::_pbi::VerifyUTF8(str, "emergency.ToggleAvailability.message"));
         } else
           goto handle_unusual;
         continue;
@@ -413,7 +413,7 @@ failure:
 
 uint8_t* ToggleAvailability::_InternalSerialize(
     uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(serialize_to_array_start:emergency.ToggleAvailability)
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
@@ -428,7 +428,7 @@ uint8_t* ToggleAvailability::_InternalSerialize(
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
       this->_internal_message().data(), static_cast<int>(this->_internal_message().length()),
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "emrgency.ToggleAvailability.message");
+      "emergency.ToggleAvailability.message");
     target = stream->WriteStringMaybeAliased(
         2, this->_internal_message(), target);
   }
@@ -437,12 +437,12 @@ uint8_t* ToggleAvailability::_InternalSerialize(
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(serialize_to_array_end:emergency.ToggleAvailability)
   return target;
 }
 
 size_t ToggleAvailability::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:emrgency.ToggleAvailability)
+// @@protoc_insertion_point(message_byte_size_start:emergency.ToggleAvailability)
   size_t total_size = 0;
 
   uint32_t cached_has_bits = 0;
@@ -474,7 +474,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ToggleAvailability::GetClassDa
 void ToggleAvailability::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
   auto* const _this = static_cast<ToggleAvailability*>(&to_msg);
   auto& from = static_cast<const ToggleAvailability&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(class_specific_merge_from_start:emergency.ToggleAvailability)
   GOOGLE_DCHECK_NE(&from, _this);
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
@@ -489,7 +489,7 @@ void ToggleAvailability::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, con
 }
 
 void ToggleAvailability::CopyFrom(const ToggleAvailability& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:emrgency.ToggleAvailability)
+// @@protoc_insertion_point(class_specific_copy_from_start:emergency.ToggleAvailability)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
@@ -518,15 +518,15 @@ void ToggleAvailability::InternalSwap(ToggleAvailability* other) {
 }
 
 // @@protoc_insertion_point(namespace_scope)
-}  // namespace emrgency
+}  // namespace emergency
 PROTOBUF_NAMESPACE_OPEN
-template<> PROTOBUF_NOINLINE ::emrgency::PollOptions*
-Arena::CreateMaybeMessage< ::emrgency::PollOptions >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::emrgency::PollOptions >(arena);
+template<> PROTOBUF_NOINLINE ::emergency::PollOptions*
+Arena::CreateMaybeMessage< ::emergency::PollOptions >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::emergency::PollOptions >(arena);
 }
-template<> PROTOBUF_NOINLINE ::emrgency::ToggleAvailability*
-Arena::CreateMaybeMessage< ::emrgency::ToggleAvailability >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::emrgency::ToggleAvailability >(arena);
+template<> PROTOBUF_NOINLINE ::emergency::ToggleAvailability*
+Arena::CreateMaybeMessage< ::emergency::ToggleAvailability >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::emergency::ToggleAvailability >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

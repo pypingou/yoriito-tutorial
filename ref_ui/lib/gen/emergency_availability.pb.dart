@@ -30,7 +30,7 @@ class PollOptions extends $pb.GeneratedMessage {
   factory PollOptions.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
   factory PollOptions.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PollOptions', package: const $pb.PackageName(_omitMessageNames ? '' : 'emrgency'), createEmptyInstance: create)
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PollOptions', package: const $pb.PackageName(_omitMessageNames ? '' : 'emergency'), createEmptyInstance: create)
     ..a<$core.int>(1, _omitFieldNames ? '' : 'intervalMs', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false
   ;
@@ -85,7 +85,7 @@ class ToggleAvailability extends $pb.GeneratedMessage {
   factory ToggleAvailability.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
   factory ToggleAvailability.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ToggleAvailability', package: const $pb.PackageName(_omitMessageNames ? '' : 'emrgency'), createEmptyInstance: create)
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ToggleAvailability', package: const $pb.PackageName(_omitMessageNames ? '' : 'emergency'), createEmptyInstance: create)
     ..aOB(1, _omitFieldNames ? '' : 'isAvailable')
     ..aOS(2, _omitFieldNames ? '' : 'message')
     ..hasRequiredFields = false

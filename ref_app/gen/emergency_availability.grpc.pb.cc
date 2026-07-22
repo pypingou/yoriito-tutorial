@@ -19,10 +19,10 @@
 #include <grpcpp/server_context.h>
 #include <grpcpp/impl/service_type.h>
 #include <grpcpp/support/sync_stream.h>
-namespace emrgency {
+namespace emergency {
 
 static const char* EmergencyTelemetry_method_names[] = {
-  "/emrgency.EmergencyTelemetry/PollToggleAvailability",
+  "/emergency.EmergencyTelemetry/PollToggleAvailability",
 };
 
 std::unique_ptr< EmergencyTelemetry::Stub> EmergencyTelemetry::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
@@ -35,31 +35,31 @@ EmergencyTelemetry::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>&
   : channel_(channel), rpcmethod_PollToggleAvailability_(EmergencyTelemetry_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
   {}
 
-::grpc::ClientReader< ::emrgency::ToggleAvailability>* EmergencyTelemetry::Stub::PollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request) {
-  return ::grpc::internal::ClientReaderFactory< ::emrgency::ToggleAvailability>::Create(channel_.get(), rpcmethod_PollToggleAvailability_, context, request);
+::grpc::ClientReader< ::emergency::ToggleAvailability>* EmergencyTelemetry::Stub::PollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request) {
+  return ::grpc::internal::ClientReaderFactory< ::emergency::ToggleAvailability>::Create(channel_.get(), rpcmethod_PollToggleAvailability_, context, request);
 }
 
-void EmergencyTelemetry::Stub::async::PollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions* request, ::grpc::ClientReadReactor< ::emrgency::ToggleAvailability>* reactor) {
-  ::grpc::internal::ClientCallbackReaderFactory< ::emrgency::ToggleAvailability>::Create(stub_->channel_.get(), stub_->rpcmethod_PollToggleAvailability_, context, request, reactor);
+void EmergencyTelemetry::Stub::async::PollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions* request, ::grpc::ClientReadReactor< ::emergency::ToggleAvailability>* reactor) {
+  ::grpc::internal::ClientCallbackReaderFactory< ::emergency::ToggleAvailability>::Create(stub_->channel_.get(), stub_->rpcmethod_PollToggleAvailability_, context, request, reactor);
 }
 
-::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>* EmergencyTelemetry::Stub::AsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) {
-  return ::grpc::internal::ClientAsyncReaderFactory< ::emrgency::ToggleAvailability>::Create(channel_.get(), cq, rpcmethod_PollToggleAvailability_, context, request, true, tag);
+::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>* EmergencyTelemetry::Stub::AsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::emergency::ToggleAvailability>::Create(channel_.get(), cq, rpcmethod_PollToggleAvailability_, context, request, true, tag);
 }
 
-::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>* EmergencyTelemetry::Stub::PrepareAsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq) {
-  return ::grpc::internal::ClientAsyncReaderFactory< ::emrgency::ToggleAvailability>::Create(channel_.get(), cq, rpcmethod_PollToggleAvailability_, context, request, false, nullptr);
+::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>* EmergencyTelemetry::Stub::PrepareAsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::emergency::ToggleAvailability>::Create(channel_.get(), cq, rpcmethod_PollToggleAvailability_, context, request, false, nullptr);
 }
 
 EmergencyTelemetry::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       EmergencyTelemetry_method_names[0],
       ::grpc::internal::RpcMethod::SERVER_STREAMING,
-      new ::grpc::internal::ServerStreamingHandler< EmergencyTelemetry::Service, ::emrgency::PollOptions, ::emrgency::ToggleAvailability>(
+      new ::grpc::internal::ServerStreamingHandler< EmergencyTelemetry::Service, ::emergency::PollOptions, ::emergency::ToggleAvailability>(
           [](EmergencyTelemetry::Service* service,
              ::grpc::ServerContext* ctx,
-             const ::emrgency::PollOptions* req,
-             ::grpc::ServerWriter<::emrgency::ToggleAvailability>* writer) {
+             const ::emergency::PollOptions* req,
+             ::grpc::ServerWriter<::emergency::ToggleAvailability>* writer) {
                return service->PollToggleAvailability(ctx, req, writer);
              }, this)));
 }
@@ -67,7 +67,7 @@ EmergencyTelemetry::Service::Service() {
 EmergencyTelemetry::Service::~Service() {
 }
 
-::grpc::Status EmergencyTelemetry::Service::PollToggleAvailability(::grpc::ServerContext* context, const ::emrgency::PollOptions* request, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* writer) {
+::grpc::Status EmergencyTelemetry::Service::PollToggleAvailability(::grpc::ServerContext* context, const ::emergency::PollOptions* request, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* writer) {
   (void) context;
   (void) request;
   (void) writer;
@@ -75,5 +75,5 @@ EmergencyTelemetry::Service::~Service() {
 }
 
 
-}  // namespace emrgency
+}  // namespace emergency
 

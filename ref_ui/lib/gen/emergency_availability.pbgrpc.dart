@@ -19,10 +19,10 @@ import 'emergency_availability.pb.dart' as $0;
 
 export 'emergency_availability.pb.dart';
 
-@$pb.GrpcServiceName('emrgency.EmergencyTelemetry')
+@$pb.GrpcServiceName('emergency.EmergencyTelemetry')
 class EmergencyTelemetryClient extends $grpc.Client {
   static final _$pollToggleAvailability = $grpc.ClientMethod<$0.PollOptions, $0.ToggleAvailability>(
-      '/emrgency.EmergencyTelemetry/PollToggleAvailability',
+      '/emergency.EmergencyTelemetry/PollToggleAvailability',
       ($0.PollOptions value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.ToggleAvailability.fromBuffer(value));
 
@@ -33,9 +33,9 @@ class EmergencyTelemetryClient extends $grpc.Client {
   }
 }
 
-@$pb.GrpcServiceName('emrgency.EmergencyTelemetry')
+@$pb.GrpcServiceName('emergency.EmergencyTelemetry')
 abstract class EmergencyTelemetryServiceBase extends $grpc.Service {
-  $core.String get $name => 'emrgency.EmergencyTelemetry';
+  $core.String get $name => 'emergency.EmergencyTelemetry';
 
   EmergencyTelemetryServiceBase() {
     $addMethod($grpc.ServiceMethod<$0.PollOptions, $0.ToggleAvailability>(

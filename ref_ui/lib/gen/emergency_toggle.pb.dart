@@ -32,7 +32,7 @@ class ToggleRequest extends $pb.GeneratedMessage {
   factory ToggleRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
   factory ToggleRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ToggleRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'emrgency'), createEmptyInstance: create)
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ToggleRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'emergency'), createEmptyInstance: create)
     ..aOB(1, _omitFieldNames ? '' : 'isOn')
     ..hasRequiredFields = false
   ;
@@ -83,7 +83,7 @@ class ToggleResponse extends $pb.GeneratedMessage {
   factory ToggleResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
   factory ToggleResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ToggleResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'emrgency'), createEmptyInstance: create)
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ToggleResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'emergency'), createEmptyInstance: create)
     ..aOM<$2.Empty>(1, _omitFieldNames ? '' : 'empty', subBuilder: $2.Empty.create)
     ..hasRequiredFields = false
   ;

@@ -45,16 +45,16 @@
 /**
  * @ingroup State
  * @class EmergencyServiceImpl
- * @brief Implements `emrgency::EmergencyService::Service`.
+ * @brief Implements `emergency::EmergencyService::Service`.
  * @deprecated -
  * @version -
  */
-class EmergencyServiceImpl final : public emrgency::EmergencyService::Service {
+class EmergencyServiceImpl final : public emergency::EmergencyService::Service {
 public:
     /**
     * @ingroup Set
     * @fn grpc::Status EmergencyServiceImpl::SetToggleState(grpc::ServerContext*, const
-    * emrgency::ToggleRequest*, emrgency::ToggleResponse*)
+    * emergency::ToggleRequest*, emergency::ToggleResponse*)
     * @brief Sets the Toggle state.
     * @deprecated -
     * @pre DataBroker is reachable.
@@ -65,8 +65,8 @@ public:
     * @retval Status(StatusCode::UNAVAILABLE) Backend write failed.
     */
     grpc::Status SetToggleState(grpc::ServerContext* context,
-                            const emrgency::ToggleRequest* req,
-                            emrgency::ToggleResponse* _) override;
+                            const emergency::ToggleRequest* req,
+                            emergency::ToggleResponse* _) override;
 
 private:
     /**
@@ -138,30 +138,30 @@ private:
 /**
  * @ingroup Telemetry
  * @class EmergencyTelemetryImpl
- * @brief Implements `emrgency::EmergencyTelemetry::Service`.
+ * @brief Implements `emergency::EmergencyTelemetry::Service`.
  * @deprecated -
  * @version -
  */
-class EmergencyTelemetryImpl final : public emrgency::EmergencyTelemetry::Service {
+class EmergencyTelemetryImpl final : public emergency::EmergencyTelemetry::Service {
 public:
     /**
     * @ingroup Subscribe
     * @fn grpc::Status
     * WiperTelemetryImpl::PollToggleAvailability(grpc::ServerContext*, const
-    * emrgency::PollOptions*, ::grpc::ServerWriter<emrgency::ToggleAvailability>*)
+    * emergency::PollOptions*, ::grpc::ServerWriter<emergency::ToggleAvailability>*)
     * @brief Streams toggle availability at a fixed interval.
     * @deprecated -
     * @pre DataBroker is reachable.
     * @param context Server context; cancel to stop.
     * @param opt Options. If `interval_ms <= 0`, a default is used. Very large values
     * are clamped.
-    * @param writer Server writer for `emrgency::ToggleAvailability`.
+    * @param writer Server writer for `emergency::ToggleAvailability`.
     * @retval Status::OK Stream closed normally.
     * @retval Status(StatusCode::UNAVAILABLE) Initial read/write failed.
     */
     grpc::Status PollToggleAvailability(
-        grpc::ServerContext* context, const emrgency::PollOptions* opt,
-        ::grpc::ServerWriter<emrgency::ToggleAvailability>* writer) override;
+        grpc::ServerContext* context, const emergency::PollOptions* opt,
+        ::grpc::ServerWriter<emergency::ToggleAvailability>* writer) override;
 };
 
 #endif  // REF_APP_H

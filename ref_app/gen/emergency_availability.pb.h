@@ -45,24 +45,24 @@ struct TableStruct_emergency_5favailability_2eproto {
   static const uint32_t offsets[];
 };
 extern const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_emergency_5favailability_2eproto;
-namespace emrgency {
+namespace emergency {
 class PollOptions;
 struct PollOptionsDefaultTypeInternal;
 extern PollOptionsDefaultTypeInternal _PollOptions_default_instance_;
 class ToggleAvailability;
 struct ToggleAvailabilityDefaultTypeInternal;
 extern ToggleAvailabilityDefaultTypeInternal _ToggleAvailability_default_instance_;
-}  // namespace emrgency
+}  // namespace emergency
 PROTOBUF_NAMESPACE_OPEN
-template<> ::emrgency::PollOptions* Arena::CreateMaybeMessage<::emrgency::PollOptions>(Arena*);
-template<> ::emrgency::ToggleAvailability* Arena::CreateMaybeMessage<::emrgency::ToggleAvailability>(Arena*);
+template<> ::emergency::PollOptions* Arena::CreateMaybeMessage<::emergency::PollOptions>(Arena*);
+template<> ::emergency::ToggleAvailability* Arena::CreateMaybeMessage<::emergency::ToggleAvailability>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
-namespace emrgency {
+namespace emergency {
 
 // ===================================================================
 
 class PollOptions final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emrgency.PollOptions) */ {
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emergency.PollOptions) */ {
  public:
   inline PollOptions() : PollOptions(nullptr) {}
   ~PollOptions() override;
@@ -165,7 +165,7 @@ class PollOptions final :
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "emrgency.PollOptions";
+    return "emergency.PollOptions";
   }
   protected:
   explicit PollOptions(::PROTOBUF_NAMESPACE_ID::Arena* arena,
@@ -193,7 +193,7 @@ class PollOptions final :
   void _internal_set_interval_ms(uint32_t value);
   public:
 
-  // @@protoc_insertion_point(class_scope:emrgency.PollOptions)
+  // @@protoc_insertion_point(class_scope:emergency.PollOptions)
  private:
   class _Internal;
 
@@ -210,7 +210,7 @@ class PollOptions final :
 // -------------------------------------------------------------------
 
 class ToggleAvailability final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emrgency.ToggleAvailability) */ {
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:emergency.ToggleAvailability) */ {
  public:
   inline ToggleAvailability() : ToggleAvailability(nullptr) {}
   ~ToggleAvailability() override;
@@ -313,7 +313,7 @@ class ToggleAvailability final :
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "emrgency.ToggleAvailability";
+    return "emergency.ToggleAvailability";
   }
   protected:
   explicit ToggleAvailability(::PROTOBUF_NAMESPACE_ID::Arena* arena,
@@ -356,7 +356,7 @@ class ToggleAvailability final :
   void _internal_set_is_available(bool value);
   public:
 
-  // @@protoc_insertion_point(class_scope:emrgency.ToggleAvailability)
+  // @@protoc_insertion_point(class_scope:emergency.ToggleAvailability)
  private:
   class _Internal;
 
@@ -390,7 +390,7 @@ inline uint32_t PollOptions::_internal_interval_ms() const {
   return _impl_.interval_ms_;
 }
 inline uint32_t PollOptions::interval_ms() const {
-  // @@protoc_insertion_point(field_get:emrgency.PollOptions.interval_ms)
+  // @@protoc_insertion_point(field_get:emergency.PollOptions.interval_ms)
   return _internal_interval_ms();
 }
 inline void PollOptions::_internal_set_interval_ms(uint32_t value) {
@@ -399,7 +399,7 @@ inline void PollOptions::_internal_set_interval_ms(uint32_t value) {
 }
 inline void PollOptions::set_interval_ms(uint32_t value) {
   _internal_set_interval_ms(value);
-  // @@protoc_insertion_point(field_set:emrgency.PollOptions.interval_ms)
+  // @@protoc_insertion_point(field_set:emergency.PollOptions.interval_ms)
 }
 
 // -------------------------------------------------------------------
@@ -414,7 +414,7 @@ inline bool ToggleAvailability::_internal_is_available() const {
   return _impl_.is_available_;
 }
 inline bool ToggleAvailability::is_available() const {
-  // @@protoc_insertion_point(field_get:emrgency.ToggleAvailability.is_available)
+  // @@protoc_insertion_point(field_get:emergency.ToggleAvailability.is_available)
   return _internal_is_available();
 }
 inline void ToggleAvailability::_internal_set_is_available(bool value) {
@@ -423,7 +423,7 @@ inline void ToggleAvailability::_internal_set_is_available(bool value) {
 }
 inline void ToggleAvailability::set_is_available(bool value) {
   _internal_set_is_available(value);
-  // @@protoc_insertion_point(field_set:emrgency.ToggleAvailability.is_available)
+  // @@protoc_insertion_point(field_set:emergency.ToggleAvailability.is_available)
 }
 
 // string message = 2;
@@ -431,7 +431,7 @@ inline void ToggleAvailability::clear_message() {
   _impl_.message_.ClearToEmpty();
 }
 inline const std::string& ToggleAvailability::message() const {
-  // @@protoc_insertion_point(field_get:emrgency.ToggleAvailability.message)
+  // @@protoc_insertion_point(field_get:emergency.ToggleAvailability.message)
   return _internal_message();
 }
 template <typename ArgT0, typename... ArgT>
@@ -439,11 +439,11 @@ inline PROTOBUF_ALWAYS_INLINE
 void ToggleAvailability::set_message(ArgT0&& arg0, ArgT... args) {
  
  _impl_.message_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:emrgency.ToggleAvailability.message)
+  // @@protoc_insertion_point(field_set:emergency.ToggleAvailability.message)
 }
 inline std::string* ToggleAvailability::mutable_message() {
   std::string* _s = _internal_mutable_message();
-  // @@protoc_insertion_point(field_mutable:emrgency.ToggleAvailability.message)
+  // @@protoc_insertion_point(field_mutable:emergency.ToggleAvailability.message)
   return _s;
 }
 inline const std::string& ToggleAvailability::_internal_message() const {
@@ -458,7 +458,7 @@ inline std::string* ToggleAvailability::_internal_mutable_message() {
   return _impl_.message_.Mutable(GetArenaForAllocation());
 }
 inline std::string* ToggleAvailability::release_message() {
-  // @@protoc_insertion_point(field_release:emrgency.ToggleAvailability.message)
+  // @@protoc_insertion_point(field_release:emergency.ToggleAvailability.message)
   return _impl_.message_.Release();
 }
 inline void ToggleAvailability::set_allocated_message(std::string* message) {
@@ -473,7 +473,7 @@ inline void ToggleAvailability::set_allocated_message(std::string* message) {
     _impl_.message_.Set("", GetArenaForAllocation());
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:emrgency.ToggleAvailability.message)
+  // @@protoc_insertion_point(field_set_allocated:emergency.ToggleAvailability.message)
 }
 
 #ifdef __GNUC__
@@ -484,7 +484,7 @@ inline void ToggleAvailability::set_allocated_message(std::string* message) {
 
 // @@protoc_insertion_point(namespace_scope)
 
-}  // namespace emrgency
+}  // namespace emergency
 
 // @@protoc_insertion_point(global_scope)
 

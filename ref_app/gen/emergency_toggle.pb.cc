@@ -20,7 +20,7 @@ PROTOBUF_PRAGMA_INIT_SEG
 namespace _pb = ::PROTOBUF_NAMESPACE_ID;
 namespace _pbi = _pb::internal;
 
-namespace emrgency {
+namespace emergency {
 PROTOBUF_CONSTEXPR ToggleRequest::ToggleRequest(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.is_on_)*/false
@@ -47,44 +47,44 @@ struct ToggleResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ToggleResponseDefaultTypeInternal _ToggleResponse_default_instance_;
-}  // namespace emrgency
+}  // namespace emergency
 static ::_pb::Metadata file_level_metadata_emergency_5ftoggle_2eproto[2];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_emergency_5ftoggle_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_emergency_5ftoggle_2eproto = nullptr;
 
 const uint32_t TableStruct_emergency_5ftoggle_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleRequest, _internal_metadata_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleRequest, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleRequest, _impl_.is_on_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleRequest, _impl_.is_on_),
   ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleResponse, _internal_metadata_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleResponse, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::emrgency::ToggleResponse, _impl_.empty_),
+  PROTOBUF_FIELD_OFFSET(::emergency::ToggleResponse, _impl_.empty_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, -1, -1, sizeof(::emrgency::ToggleRequest)},
-  { 7, -1, -1, sizeof(::emrgency::ToggleResponse)},
+  { 0, -1, -1, sizeof(::emergency::ToggleRequest)},
+  { 7, -1, -1, sizeof(::emergency::ToggleResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
-  &::emrgency::_ToggleRequest_default_instance_._instance,
-  &::emrgency::_ToggleResponse_default_instance_._instance,
+  &::emergency::_ToggleRequest_default_instance_._instance,
+  &::emergency::_ToggleResponse_default_instance_._instance,
 };
 
 const char descriptor_table_protodef_emergency_5ftoggle_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
-  "\n\026emergency_toggle.proto\022\010emrgency\032\033goog"
+  "\n\026emergency_toggle.proto\022\010emergency\032\033goog"
   "le/protobuf/empty.proto\"\036\n\rToggleRequest"
   "\022\r\n\005is_on\030\001 \001(\010\"7\n\016ToggleResponse\022%\n\005emp"
   "ty\030\001 \001(\0132\026.google.protobuf.Empty2W\n\020Emer"
   "gencyService\022C\n\016SetToggleState\022\027.emrgenc"
-  "y.ToggleRequest\032\030.emrgency.ToggleRespons"
+  "y.ToggleRequest\032\030.emergency.ToggleRespons"
   "eB\003\200\001\000b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_emergency_5ftoggle_2eproto_deps[1] = {
@@ -105,7 +105,7 @@ PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_emergenc
 
 // Force running AddDescriptors() at dynamic initialization time.
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_emergency_5ftoggle_2eproto(&descriptor_table_emergency_5ftoggle_2eproto);
-namespace emrgency {
+namespace emergency {
 
 // ===================================================================
 
@@ -117,7 +117,7 @@ ToggleRequest::ToggleRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
   SharedCtor(arena, is_message_owned);
-  // @@protoc_insertion_point(arena_constructor:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(arena_constructor:emergency.ToggleRequest)
 }
 ToggleRequest::ToggleRequest(const ToggleRequest& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
@@ -128,7 +128,7 @@ ToggleRequest::ToggleRequest(const ToggleRequest& from)
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _this->_impl_.is_on_ = from._impl_.is_on_;
-  // @@protoc_insertion_point(copy_constructor:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(copy_constructor:emergency.ToggleRequest)
 }
 
 inline void ToggleRequest::SharedCtor(
@@ -142,7 +142,7 @@ inline void ToggleRequest::SharedCtor(
 }
 
 ToggleRequest::~ToggleRequest() {
-  // @@protoc_insertion_point(destructor:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(destructor:emergency.ToggleRequest)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -159,7 +159,7 @@ void ToggleRequest::SetCachedSize(int size) const {
 }
 
 void ToggleRequest::Clear() {
-// @@protoc_insertion_point(message_clear_start:emrgency.ToggleRequest)
+// @@protoc_insertion_point(message_clear_start:emergency.ToggleRequest)
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
@@ -207,7 +207,7 @@ failure:
 
 uint8_t* ToggleRequest::_InternalSerialize(
     uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(serialize_to_array_start:emergency.ToggleRequest)
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
@@ -221,12 +221,12 @@ uint8_t* ToggleRequest::_InternalSerialize(
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(serialize_to_array_end:emergency.ToggleRequest)
   return target;
 }
 
 size_t ToggleRequest::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:emrgency.ToggleRequest)
+// @@protoc_insertion_point(message_byte_size_start:emergency.ToggleRequest)
   size_t total_size = 0;
 
   uint32_t cached_has_bits = 0;
@@ -251,7 +251,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ToggleRequest::GetClassData() 
 void ToggleRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
   auto* const _this = static_cast<ToggleRequest*>(&to_msg);
   auto& from = static_cast<const ToggleRequest&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:emrgency.ToggleRequest)
+  // @@protoc_insertion_point(class_specific_merge_from_start:emergency.ToggleRequest)
   GOOGLE_DCHECK_NE(&from, _this);
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
@@ -263,7 +263,7 @@ void ToggleRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::
 }
 
 void ToggleRequest::CopyFrom(const ToggleRequest& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:emrgency.ToggleRequest)
+// @@protoc_insertion_point(class_specific_copy_from_start:emergency.ToggleRequest)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
@@ -306,7 +306,7 @@ ToggleResponse::ToggleResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
   SharedCtor(arena, is_message_owned);
-  // @@protoc_insertion_point(arena_constructor:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(arena_constructor:emergency.ToggleResponse)
 }
 ToggleResponse::ToggleResponse(const ToggleResponse& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
@@ -319,7 +319,7 @@ ToggleResponse::ToggleResponse(const ToggleResponse& from)
   if (from._internal_has_empty()) {
     _this->_impl_.empty_ = new ::PROTOBUF_NAMESPACE_ID::Empty(*from._impl_.empty_);
   }
-  // @@protoc_insertion_point(copy_constructor:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(copy_constructor:emergency.ToggleResponse)
 }
 
 inline void ToggleResponse::SharedCtor(
@@ -333,7 +333,7 @@ inline void ToggleResponse::SharedCtor(
 }
 
 ToggleResponse::~ToggleResponse() {
-  // @@protoc_insertion_point(destructor:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(destructor:emergency.ToggleResponse)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -351,7 +351,7 @@ void ToggleResponse::SetCachedSize(int size) const {
 }
 
 void ToggleResponse::Clear() {
-// @@protoc_insertion_point(message_clear_start:emrgency.ToggleResponse)
+// @@protoc_insertion_point(message_clear_start:emergency.ToggleResponse)
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
@@ -402,7 +402,7 @@ failure:
 
 uint8_t* ToggleResponse::_InternalSerialize(
     uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(serialize_to_array_start:emergency.ToggleResponse)
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
@@ -417,12 +417,12 @@ uint8_t* ToggleResponse::_InternalSerialize(
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(serialize_to_array_end:emergency.ToggleResponse)
   return target;
 }
 
 size_t ToggleResponse::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:emrgency.ToggleResponse)
+// @@protoc_insertion_point(message_byte_size_start:emergency.ToggleResponse)
   size_t total_size = 0;
 
   uint32_t cached_has_bits = 0;
@@ -449,7 +449,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ToggleResponse::GetClassData()
 void ToggleResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
   auto* const _this = static_cast<ToggleResponse*>(&to_msg);
   auto& from = static_cast<const ToggleResponse&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:emrgency.ToggleResponse)
+  // @@protoc_insertion_point(class_specific_merge_from_start:emergency.ToggleResponse)
   GOOGLE_DCHECK_NE(&from, _this);
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
@@ -462,7 +462,7 @@ void ToggleResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const :
 }
 
 void ToggleResponse::CopyFrom(const ToggleResponse& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:emrgency.ToggleResponse)
+// @@protoc_insertion_point(class_specific_copy_from_start:emergency.ToggleResponse)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
@@ -485,15 +485,15 @@ void ToggleResponse::InternalSwap(ToggleResponse* other) {
 }
 
 // @@protoc_insertion_point(namespace_scope)
-}  // namespace emrgency
+}  // namespace emergency
 PROTOBUF_NAMESPACE_OPEN
-template<> PROTOBUF_NOINLINE ::emrgency::ToggleRequest*
-Arena::CreateMaybeMessage< ::emrgency::ToggleRequest >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::emrgency::ToggleRequest >(arena);
+template<> PROTOBUF_NOINLINE ::emergency::ToggleRequest*
+Arena::CreateMaybeMessage< ::emergency::ToggleRequest >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::emergency::ToggleRequest >(arena);
 }
-template<> PROTOBUF_NOINLINE ::emrgency::ToggleResponse*
-Arena::CreateMaybeMessage< ::emrgency::ToggleResponse >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::emrgency::ToggleResponse >(arena);
+template<> PROTOBUF_NOINLINE ::emergency::ToggleResponse*
+Arena::CreateMaybeMessage< ::emergency::ToggleResponse >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::emergency::ToggleResponse >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

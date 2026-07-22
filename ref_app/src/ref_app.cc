@@ -40,7 +40,7 @@ using Fn = yoriito::Result<bool>(*)();
 // ──────────────────────────────
 
 // Write requested state via Yoriito VSS Signals. Map backend errors to UNAVAILABLE.
-Status EmergencyServiceImpl::SetToggleState(ServerContext*, const emrgency::ToggleRequest* req, emrgency::ToggleResponse*) {
+Status EmergencyServiceImpl::SetToggleState(ServerContext*, const emergency::ToggleRequest* req, emergency::ToggleResponse*) {
     // Set the toggle state.
     bool state = req->is_on();
     YORIITO_LOG_INFO("ref_app", "Toggle state: " + std::string(state ? "ON" : "OFF"));
@@ -225,8 +225,8 @@ Status EmergencyServiceImpl::SetDoorLockSignals(bool state) {
 // sends.
 Status EmergencyTelemetryImpl::PollToggleAvailability(
     ServerContext* ctx,
-    const emrgency::PollOptions* opt,
-    ::grpc::ServerWriter<emrgency::ToggleAvailability>* writer) {
+    const emergency::PollOptions* opt,
+    ::grpc::ServerWriter<emergency::ToggleAvailability>* writer) {
     
     // Check the interval range.
     uint32_t interval_ms = (opt && opt->interval_ms() > 0) ? opt->interval_ms() : 10;
@@ -286,7 +286,7 @@ Status EmergencyTelemetryImpl::PollToggleAvailability(
         }
 
         // return response.
-        emrgency::ToggleAvailability msg;
+        emergency::ToggleAvailability msg;
         msg.set_is_available(is_available);
         return writer->Write(msg);
     };

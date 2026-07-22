@@ -25,54 +25,54 @@
 #include <grpcpp/support/stub_options.h>
 #include <grpcpp/support/sync_stream.h>
 
-namespace emrgency {
+namespace emergency {
 
 class EmergencyTelemetry final {
  public:
   static constexpr char const* service_full_name() {
-    return "emrgency.EmergencyTelemetry";
+    return "emergency.EmergencyTelemetry";
   }
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::emrgency::ToggleAvailability>> PollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::emrgency::ToggleAvailability>>(PollToggleAvailabilityRaw(context, request));
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::emergency::ToggleAvailability>> PollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::emergency::ToggleAvailability>>(PollToggleAvailabilityRaw(context, request));
     }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emrgency::ToggleAvailability>> AsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emrgency::ToggleAvailability>>(AsyncPollToggleAvailabilityRaw(context, request, cq, tag));
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emergency::ToggleAvailability>> AsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emergency::ToggleAvailability>>(AsyncPollToggleAvailabilityRaw(context, request, cq, tag));
     }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emrgency::ToggleAvailability>> PrepareAsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emrgency::ToggleAvailability>>(PrepareAsyncPollToggleAvailabilityRaw(context, request, cq));
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emergency::ToggleAvailability>> PrepareAsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::emergency::ToggleAvailability>>(PrepareAsyncPollToggleAvailabilityRaw(context, request, cq));
     }
     class async_interface {
      public:
       virtual ~async_interface() {}
-      virtual void PollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions* request, ::grpc::ClientReadReactor< ::emrgency::ToggleAvailability>* reactor) = 0;
+      virtual void PollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions* request, ::grpc::ClientReadReactor< ::emergency::ToggleAvailability>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
     virtual class async_interface* async() { return nullptr; }
     class async_interface* experimental_async() { return async(); }
    private:
-    virtual ::grpc::ClientReaderInterface< ::emrgency::ToggleAvailability>* PollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::emrgency::ToggleAvailability>* AsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::emrgency::ToggleAvailability>* PrepareAsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientReaderInterface< ::emergency::ToggleAvailability>* PollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::emergency::ToggleAvailability>* AsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::emergency::ToggleAvailability>* PrepareAsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq) = 0;
   };
   class Stub final : public StubInterface {
    public:
     Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::emrgency::ToggleAvailability>> PollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::emrgency::ToggleAvailability>>(PollToggleAvailabilityRaw(context, request));
+    std::unique_ptr< ::grpc::ClientReader< ::emergency::ToggleAvailability>> PollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::emergency::ToggleAvailability>>(PollToggleAvailabilityRaw(context, request));
     }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>> AsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>>(AsyncPollToggleAvailabilityRaw(context, request, cq, tag));
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>> AsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>>(AsyncPollToggleAvailabilityRaw(context, request, cq, tag));
     }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>> PrepareAsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>>(PrepareAsyncPollToggleAvailabilityRaw(context, request, cq));
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>> PrepareAsyncPollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>>(PrepareAsyncPollToggleAvailabilityRaw(context, request, cq));
     }
     class async final :
       public StubInterface::async_interface {
      public:
-      void PollToggleAvailability(::grpc::ClientContext* context, const ::emrgency::PollOptions* request, ::grpc::ClientReadReactor< ::emrgency::ToggleAvailability>* reactor) override;
+      void PollToggleAvailability(::grpc::ClientContext* context, const ::emergency::PollOptions* request, ::grpc::ClientReadReactor< ::emergency::ToggleAvailability>* reactor) override;
      private:
       friend class Stub;
       explicit async(Stub* stub): stub_(stub) { }
@@ -84,9 +84,9 @@ class EmergencyTelemetry final {
    private:
     std::shared_ptr< ::grpc::ChannelInterface> channel_;
     class async async_stub_{this};
-    ::grpc::ClientReader< ::emrgency::ToggleAvailability>* PollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request) override;
-    ::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>* AsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::emrgency::ToggleAvailability>* PrepareAsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emrgency::PollOptions& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientReader< ::emergency::ToggleAvailability>* PollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request) override;
+    ::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>* AsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::emergency::ToggleAvailability>* PrepareAsyncPollToggleAvailabilityRaw(::grpc::ClientContext* context, const ::emergency::PollOptions& request, ::grpc::CompletionQueue* cq) override;
     const ::grpc::internal::RpcMethod rpcmethod_PollToggleAvailability_;
   };
   static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
@@ -95,7 +95,7 @@ class EmergencyTelemetry final {
    public:
     Service();
     virtual ~Service();
-    virtual ::grpc::Status PollToggleAvailability(::grpc::ServerContext* context, const ::emrgency::PollOptions* request, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* writer);
+    virtual ::grpc::Status PollToggleAvailability(::grpc::ServerContext* context, const ::emergency::PollOptions* request, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* writer);
   };
   template <class BaseClass>
   class WithAsyncMethod_PollToggleAvailability : public BaseClass {
@@ -109,11 +109,11 @@ class EmergencyTelemetry final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* /*writer*/) override {
+    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emergency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* /*writer*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    void RequestPollToggleAvailability(::grpc::ServerContext* context, ::emrgency::PollOptions* request, ::grpc::ServerAsyncWriter< ::emrgency::ToggleAvailability>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+    void RequestPollToggleAvailability(::grpc::ServerContext* context, ::emergency::PollOptions* request, ::grpc::ServerAsyncWriter< ::emergency::ToggleAvailability>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
     }
   };
@@ -125,20 +125,20 @@ class EmergencyTelemetry final {
    public:
     WithCallbackMethod_PollToggleAvailability() {
       ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::emrgency::PollOptions, ::emrgency::ToggleAvailability>(
+          new ::grpc::internal::CallbackServerStreamingHandler< ::emergency::PollOptions, ::emergency::ToggleAvailability>(
             [this](
-                   ::grpc::CallbackServerContext* context, const ::emrgency::PollOptions* request) { return this->PollToggleAvailability(context, request); }));
+                   ::grpc::CallbackServerContext* context, const ::emergency::PollOptions* request) { return this->PollToggleAvailability(context, request); }));
     }
     ~WithCallbackMethod_PollToggleAvailability() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* /*writer*/) override {
+    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emergency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* /*writer*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    virtual ::grpc::ServerWriteReactor< ::emrgency::ToggleAvailability>* PollToggleAvailability(
-      ::grpc::CallbackServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/)  { return nullptr; }
+    virtual ::grpc::ServerWriteReactor< ::emergency::ToggleAvailability>* PollToggleAvailability(
+      ::grpc::CallbackServerContext* /*context*/, const ::emergency::PollOptions* /*request*/)  { return nullptr; }
   };
   typedef WithCallbackMethod_PollToggleAvailability<Service > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
@@ -154,7 +154,7 @@ class EmergencyTelemetry final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* /*writer*/) override {
+    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emergency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* /*writer*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -171,7 +171,7 @@ class EmergencyTelemetry final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* /*writer*/) override {
+    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emergency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* /*writer*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -194,7 +194,7 @@ class EmergencyTelemetry final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* /*writer*/) override {
+    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emergency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* /*writer*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -210,10 +210,10 @@ class EmergencyTelemetry final {
     WithSplitStreamingMethod_PollToggleAvailability() {
       ::grpc::Service::MarkMethodStreamed(0,
         new ::grpc::internal::SplitServerStreamingHandler<
-          ::emrgency::PollOptions, ::emrgency::ToggleAvailability>(
+          ::emergency::PollOptions, ::emergency::ToggleAvailability>(
             [this](::grpc::ServerContext* context,
                    ::grpc::ServerSplitStreamer<
-                     ::emrgency::PollOptions, ::emrgency::ToggleAvailability>* streamer) {
+                     ::emergency::PollOptions, ::emergency::ToggleAvailability>* streamer) {
                        return this->StreamedPollToggleAvailability(context,
                          streamer);
                   }));
@@ -222,18 +222,18 @@ class EmergencyTelemetry final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable regular version of this method
-    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emrgency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emrgency::ToggleAvailability>* /*writer*/) override {
+    ::grpc::Status PollToggleAvailability(::grpc::ServerContext* /*context*/, const ::emergency::PollOptions* /*request*/, ::grpc::ServerWriter< ::emergency::ToggleAvailability>* /*writer*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedPollToggleAvailability(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::emrgency::PollOptions,::emrgency::ToggleAvailability>* server_split_streamer) = 0;
+    virtual ::grpc::Status StreamedPollToggleAvailability(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::emergency::PollOptions,::emergency::ToggleAvailability>* server_split_streamer) = 0;
   };
   typedef WithSplitStreamingMethod_PollToggleAvailability<Service > SplitStreamedService;
   typedef WithSplitStreamingMethod_PollToggleAvailability<Service > StreamedService;
 };
 
-}  // namespace emrgency
+}  // namespace emergency
 
 
 #endif  // GRPC_emergency_5favailability_2eproto__INCLUDED
