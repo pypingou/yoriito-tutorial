@@ -53,6 +53,12 @@ class _EmergencyDemoPageState extends State<EmergencyDemoPage> {
     });
   }
 
+  @override
+  void dispose() {
+    _pollSub?.cancel();
+    super.dispose();
+  }
+
   // --- Telemetry start ---
   void _startTelemetry({int interval_ms = 100}) {
     _pollSub?.cancel();
@@ -106,17 +112,20 @@ class _EmergencyDemoPageState extends State<EmergencyDemoPage> {
             top: 400,
             child: Center(
               child: Text(
-                _isAvailable ? (_isOn ? 'ON' : 'OFF') : 'UNAVALABLE',
+                _isAvailable ? (_isOn ? 'ON' : 'OFF') : 'UNAVAILABLE',
                 style: const TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
           ),
 
           // Detecting taps on the toggle area.
-          GestureDetector(
-            onTapDown: (details){
-              if(_toggleRect.contains(details.localPosition)) _handleToggle();
-            }
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTapDown: (details){
+                if(_toggleRect.contains(details.localPosition)) _handleToggle();
+              },
+            ),
           ),
         ],
       ),
