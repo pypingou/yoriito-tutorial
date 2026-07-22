@@ -50,6 +50,32 @@
     <span id="distanceVal" class="ml-2 font-bold text-yellow-500"></span>
   </div>
 
+  <div id="vehicle-controls"
+    class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-3 rounded-xl bg-black/60 z-50 flex items-center gap-3">
+    <button id="btnEmergency" class="px-4 py-2 rounded-lg text-white text-sm font-medium bg-gray-600 hover:opacity-80">
+      Emergency
+    </button>
+    <div class="w-px h-8 bg-gray-500"></div>
+    <button id="btnDoors" data-rpc="SetDoorState" class="vc-btn px-3 py-2 rounded-lg text-white text-sm bg-gray-600 hover:opacity-80">
+      Open Doors
+    </button>
+    <button id="btnWindows" data-rpc="SetWindowState" class="vc-btn px-3 py-2 rounded-lg text-white text-sm bg-gray-600 hover:opacity-80">
+      Open Windows
+    </button>
+    <button id="btnLights" data-rpc="SetLightState" class="vc-btn px-3 py-2 rounded-lg text-white text-sm bg-gray-600 hover:opacity-80">
+      Lights On
+    </button>
+    <button id="btnLocks" data-rpc="SetDoorLockState" class="vc-btn px-3 py-2 rounded-lg text-white text-sm bg-gray-600 hover:opacity-80">
+      Lock Doors
+    </button>
+    <button id="btnHazard" data-rpc="SetHazardState" class="vc-btn px-3 py-2 rounded-lg text-white text-sm bg-gray-600 hover:opacity-80">
+      Warnings On
+    </button>
+    <button id="btnBrake" class="px-3 py-2 rounded-lg text-white text-sm bg-gray-600 hover:opacity-80">
+      Brake
+    </button>
+  </div>
+
   <!-- Unity WebGL container -->
   <div id="unity-container" class="unity-desktop">
     <canvas id="unity-canvas" tabindex="-1"></canvas>
@@ -294,6 +320,134 @@
         console.warn("Unity instance not ready.");
       }
     });
+  </script>
+
+  <script>
+    (function () {
+      const state = {
+        emergency: false,
+        doorsClosed: true,
+        windowsClosed: true,
+        lightsOn: false,
+        doorsLocked: false,
+        hazardOn: false,
+      };
+
+      const COLOR_ACTIVE = '#f97316';   // orange-500
+      const COLOR_INACTIVE = '#4b5563'; // gray-600
+      const COLOR_EMERGENCY_ON = '#dc2626'; // red-600
+      const COLOR_BRAKE_ON = '#dc2626';
+
+      const btnEmergency = document.getElementById('btnEmergency');
+      const btnDoors = document.getElementById('btnDoors');
+      const btnWindows = document.getElementById('btnWindows');
+      const btnLights = document.getElementById('btnLights');
+      const btnLocks = document.getElementById('btnLocks');
+      const btnHazard = document.getElementById('btnHazard');
+      const btnBrake = document.getElementById('btnBrake');
+
+      function updateButtonUI() {
+        btnEmergency.style.backgroundColor = state.emergency ? COLOR_EMERGENCY_ON : COLOR_INACTIVE;
+        btnEmergency.textContent = state.emergency ? 'Emergency OFF' : 'Emergency';
+
+        btnDoors.style.backgroundColor = !state.doorsClosed ? COLOR_ACTIVE : COLOR_INACTIVE;
+        btnDoors.textContent = state.doorsClosed ? 'Open Doors' : 'Close Doors';
+
+        btnWindows.style.backgroundColor = !state.windowsClosed ? COLOR_ACTIVE : COLOR_INACTIVE;
+        btnWindows.textContent = state.windowsClosed ? 'Open Windows' : 'Close Windows';
+
+        btnLights.style.backgroundColor = state.lightsOn ? COLOR_ACTIVE : COLOR_INACTIVE;
+        btnLights.textContent = state.lightsOn ? 'Lights Off' : 'Lights On';
+
+        btnLocks.style.backgroundColor = state.doorsLocked ? COLOR_ACTIVE : COLOR_INACTIVE;
+        btnLocks.textContent = state.doorsLocked ? 'Unlock Doors' : 'Lock Doors';
+
+        btnHazard.style.backgroundColor = state.hazardOn ? COLOR_ACTIVE : COLOR_INACTIVE;
+        btnHazard.textContent = state.hazardOn ? 'Warnings Off' : 'Warnings On';
+      }
+
+      function sendCommand(rpc, isOn) {
+        window.electronAPI.sendVehicleCommand(rpc, isOn).catch((e) => {
+          console.error(`[vehicle-controls] ${rpc} failed:`, e);
+        });
+      }
+
+      btnEmergency.addEventListener('click', () => {
+        const newState = !state.emergency;
+        sendCommand('SetToggleState', newState);
+        state.emergency = newState;
+        state.doorsClosed = newState;
+        state.windowsClosed = newState;
+        state.lightsOn = newState;
+        state.doorsLocked = newState;
+        state.hazardOn = newState;
+        updateButtonUI();
+      });
+
+      btnDoors.addEventListener('click', () => {
+        const newVal = !state.doorsClosed;
+        sendCommand('SetDoorState', newVal);
+        state.doorsClosed = newVal;
+        updateButtonUI();
+      });
+
+      btnWindows.addEventListener('click', () => {
+        const newVal = !state.windowsClosed;
+        sendCommand('SetWindowState', newVal);
+        state.windowsClosed = newVal;
+        updateButtonUI();
+      });
+
+      btnLights.addEventListener('click', () => {
+        const newVal = !state.lightsOn;
+        sendCommand('SetLightState', newVal);
+        state.lightsOn = newVal;
+        updateButtonUI();
+      });
+
+      btnLocks.addEventListener('click', () => {
+        const newVal = !state.doorsLocked;
+        sendCommand('SetDoorLockState', newVal);
+        state.doorsLocked = newVal;
+        updateButtonUI();
+      });
+
+      btnHazard.addEventListener('click', () => {
+        const newVal = !state.hazardOn;
+        sendCommand('SetHazardState', newVal);
+        state.hazardOn = newVal;
+        updateButtonUI();
+      });
+
+      btnBrake.addEventListener('mousedown', () => {
+        btnBrake.style.backgroundColor = COLOR_BRAKE_ON;
+        sendCommand('SetBrakeState', true);
+      });
+      btnBrake.addEventListener('mouseup', () => {
+        btnBrake.style.backgroundColor = COLOR_INACTIVE;
+        sendCommand('SetBrakeState', false);
+      });
+      btnBrake.addEventListener('mouseleave', () => {
+        btnBrake.style.backgroundColor = COLOR_INACTIVE;
+        sendCommand('SetBrakeState', false);
+      });
+
+      // Show controls after Unity loads
+      const origOnload = script.onload;
+      script.onload = function () {
+        origOnload.call(this);
+      };
+      // Reveal controls panel when Unity canvas is ready (same delay as camera buttons)
+      const showControls = setInterval(() => {
+        if (window.unityInstance) {
+          clearInterval(showControls);
+          const panel = document.getElementById('vehicle-controls');
+          if (panel) {
+            panel.classList.remove('hidden');
+          }
+        }
+      }, 500);
+    })();
   </script>
 </body>
 

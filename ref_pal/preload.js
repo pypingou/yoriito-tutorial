@@ -17,5 +17,8 @@ contextBridge.exposeInMainWorld('unityConfig', {
 contextBridge.exposeInMainWorld('electronAPI', {
   onSendToUnity: (callback) => {
     ipcRenderer.on('send-to-unity', (_event, cmd) => callback(cmd));
+  },
+  sendVehicleCommand: (rpc, isOn) => {
+    return ipcRenderer.invoke('vehicle-command', { rpc, isOn });
   }
 });
